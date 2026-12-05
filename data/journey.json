@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-12",
+  "updated": "2026-12-05",
   "title": "My journey.",
   "intro": "The training, people and collaborations behind my work in radiology, medical imaging and AI. A few moments that have shaped the way I think, and the work I want to do next.",
   "years": "2017 — now",
@@ -8,6 +8,33 @@
     "seram-interview-2026"
   ],
   "images": {
+    "rsna-presentation-2026": {
+      "src": "assets/journey/rsna-presentation-2026.jpg",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Two Team EuSoMIIans members at the RSNA lectern with the OncoRounds presentation on screen",
+      "caption": "Presenting OncoRounds with Team EuSoMIIans in Chicago.",
+      "credit": "My LinkedIn post",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534048011346300928/"
+    },
+    "geino-award-2026": {
+      "src": "assets/journey/geino-award-2026.jpg",
+      "width": 2048,
+      "height": 1152,
+      "alt": "Clemente holding the award certificate on stage after the oral communications session at GEINO",
+      "caption": "Accepting the oral communication award for our Bellvitge team.",
+      "credit": "My LinkedIn post",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7531845608543023105/"
+    },
+    "young-geino-session-2026": {
+      "src": "assets/journey/young-geino-session-2026.jpg",
+      "width": 1151,
+      "height": 1536,
+      "alt": "Clemente and fellow panellists seated beneath the GEINO Young slide at the symposium in Madrid",
+      "caption": "On the Young GEINO panel in Madrid, 26 November 2026.",
+      "credit": "My LinkedIn post",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7531845608543023105/"
+    },
     "esnr-2026-01": {
       "src": "assets/journey/esnr-2026-01.jpg",
       "width": 800,
@@ -110,9 +137,59 @@
   },
   "chapters": [
     {
+      "id": "rsna-2026",
+      "year": "2026",
+      "index_label": "RSNA",
+      "date": "December 2026",
+      "category": "Chicago",
+      "title": "OncoRounds wins the RSNA Vibe Coding Hackathon",
+      "subtitle": "Team EuSoMIIans · Judges’ Choice, first prize",
+      "paragraphs": [
+        "A multidisciplinary tumour board needs a case summary before it meets and a record of what was decided afterwards. At RSNA, our team of ten radiologists and researchers from seven countries built OncoRounds, a prototype to help with both tasks.",
+        "I presented OncoRounds with my teammates in Chicago. The judges awarded us first prize, and we placed third in the audience vote."
+      ],
+      "honors": [],
+      "links": [
+        {
+          "label": "RSNA hackathon",
+          "url": "https://www.rsna.org/artificial-intelligence/at-the-meeting/vibe-coding-hackathon"
+        },
+        {
+          "label": "Our hackathon announcement",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534048011346300928/"
+        }
+      ],
+      "images": ["rsna-presentation-2026"]
+    },
+    {
+      "id": "young-geino",
+      "year": "2026",
+      "index_label": "GEINO",
+      "date": "26 November 2026",
+      "category": "Madrid",
+      "title": "Young GEINO at the XVIII GEINO Symposium",
+      "subtitle": "Oral communication award · Invited talk",
+      "paragraphs": [
+        "We received an oral communication award for work I carried out with the neuroradiology team at Hospital Universitari de Bellvitge. I was grateful to accept it on behalf of my colleagues and my mentor, Dr Albert Pons-Escoda.",
+        "I’m a member of Young GEINO, the early-career section of the Spanish Group for Research in Neuro-Oncology. At our session in Madrid, I spoke about how to start a PhD in neuro-oncology and build a research career alongside clinical training."
+      ],
+      "honors": [],
+      "links": [
+        {
+          "label": "Symposium programme",
+          "url": "https://geino.es/wp-content/uploads/2026/06/XVIIISIMPOSIOGEINO2026.pdf"
+        },
+        {
+          "label": "About Young GEINO",
+          "url": "https://astucespain.org/astuce-impulsa-la-creacion-de-geino-young-para-fortalecer-la-investigacion-en-tumores-cerebrales/"
+        }
+      ],
+      "images": ["geino-award-2026", "young-geino-session-2026"]
+    },
+    {
       "id": "esnr-2026",
       "year": "2026",
-      "index_label": "01 / ESNR",
+      "index_label": "ESNR",
       "date": "October 2026",
       "category": "London",
       "title": "ESNR Scientific Award 2026",
@@ -143,7 +220,7 @@
     {
       "id": "building-ai",
       "year": "2026",
-      "index_label": "02 / Building",
+      "index_label": "Building",
       "date": "2026",
       "category": "Medical AI",
       "title": "From ideas to working tools.",
@@ -174,7 +251,7 @@
     {
       "id": "contributing",
       "year": "2026",
-      "index_label": "03 / Community",
+      "index_label": "Community",
       "date": "2026",
       "category": "Editorial work & teaching",
       "title": "Learning by contributing.",
@@ -205,7 +282,7 @@
     {
       "id": "deeper-training",
       "year": "2025–26",
-      "index_label": "04 / Methods",
+      "index_label": "Methods",
       "date": "2025–2026",
       "category": "Research training",
       "title": "Going deeper into imaging and data.",
@@ -236,7 +313,7 @@
     {
       "id": "radiology-residency",
       "year": "2024",
-      "index_label": "05 / Radiology",
+      "index_label": "Radiology",
       "date": "2024",
       "category": "Residency & PhD",
       "title": "Making radiology my daily work.",
@@ -269,7 +346,7 @@
     {
       "id": "medical-degree",
       "year": "2023",
-      "index_label": "06 / Medicine",
+      "index_label": "Medicine",
       "date": "2023",
       "category": "University of Murcia",
       "title": "A medical degree. New questions.",
@@ -298,7 +375,7 @@
     {
       "id": "first-bellvitge",
       "year": "2022",
-      "index_label": "07 / First steps",
+      "index_label": "First steps",
       "date": "2022",
       "category": "Research & entrepreneurship",
       "title": "A first stay at Bellvitge.",
@@ -325,7 +402,7 @@
     {
       "id": "foundations",
       "year": "2017–21",
-      "index_label": "08 / Foundations",
+      "index_label": "Foundations",
       "date": "2017–2021",
       "category": "The beginning",
       "title": "Learning to look closely.",

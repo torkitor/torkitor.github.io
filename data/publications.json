@@ -1,7 +1,40 @@
 {
-  "updated": "2026-11-21",
-  "scope": "28 unique published journal works, including research articles, letters, perspectives, a review and a case report. Spanish and English editions are grouped as single works; preprint versions and conference abstracts are excluded. Publication years follow first public availability rather than later issue assignment. Bibliographic records checked against PubMed, ORCID and publisher-deposited Crossref metadata.",
+  "updated": "2026-12-05",
+  "scope": "29 unique published journal works, including research articles, letters, perspectives, a review and a case report. Spanish and English editions are grouped as single works; preprint versions and conference abstracts are excluded. Publication years follow first public availability rather than later issue assignment. Bibliographic records checked against PubMed, ORCID and publisher-deposited Crossref metadata.",
   "works": [
+    {
+      "doi": "10.2214/ajr.26.36148",
+      "doi_aliases": [],
+      "pmid": "43123119",
+      "title": "What Changes When Segmentation Changes? Rethinking Interchangeability in Radiomics",
+      "journal": "American Journal of Roentgenology",
+      "authors": [
+        {
+          "given": "Clemente",
+          "family": "García-Hidalgo",
+          "name": "Clemente García-Hidalgo",
+          "self": true
+        }
+      ],
+      "year": 2026,
+      "sort_date": "2026-12-02",
+      "category": "letter",
+      "first_author": true,
+      "sole_author": true,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "topics": [
+        "Radiomics & methods"
+      ],
+      "sources": [
+        "https://doi.org/10.2214/ajr.26.36148",
+        "https://ajronline.org/doi/10.2214/AJR.26.36148",
+        "https://pubmed.ncbi.nlm.nih.gov/43123119/",
+        "https://api.crossref.org/works/10.2214/ajr.26.36148"
+      ],
+      "note": "Published online as an accepted manuscript on 2 December 2026."
+    },
     {
       "doi": "10.1007/s00330-026-13097-z",
       "doi_aliases": [],

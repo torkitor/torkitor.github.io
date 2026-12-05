@@ -195,13 +195,15 @@ def journey():
         paragraphs = ''.join(f'<p>{e(text)}</p>' for text in item['paragraphs'])
         links = ''.join(f'<a href="{e(link["url"])}">{e(link["label"])} ↗</a>' for link in item['links'])
         honors = ''.join(f'<li>{e(text)}</li>' for text in item['honors'])
+        if honors:
+            honors = f'<ul class="journey-honors">{honors}</ul>'
         media = f'<div class="journey-media">{photos(item["images"])}</div>' if item['images'] else ''
         no_media = '' if item['images'] else ' without-media'
         chapters.append(f'''<article class="journey-chapter{no_media}" id="{e(item['id'])}" data-milestone="{e(item['id'])}" data-year="{e(item['year'])}" tabindex="-1">
           <div class="journey-marker" aria-hidden="true"></div><div class="journey-copy">
             <p class="eyebrow">{e(item['date'])} / {e(item['category'])}</p><h2>{e(item['title'])}</h2>
             <p class="journey-subtitle">{e(item['subtitle'])}</p>{paragraphs}
-            <div class="journey-links">{links}</div><ul class="journey-honors">{honors}</ul>
+            <div class="journey-links">{links}</div>{honors}
           </div>{media}</article>''')
     index = ''.join(f'<a href="#{e(item["id"])}" data-chapter-link="{e(item["id"])}">{e(item["index_label"])}</a>' for item in data['chapters'])
     return f'''<div class="journey-intro"><p class="eyebrow">A personal timeline</p><h1>{e(data['title'])}</h1><p class="lead">{e(data['intro'])}</p><p class="journey-years">{e(data['years'])}</p></div>
