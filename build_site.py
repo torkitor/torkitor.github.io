@@ -28,11 +28,11 @@ def page(title, description, body, active):
         f'<a href="{prefix}{target}"' + (' aria-current="page"' if label == active else '') + f'>{label}</a>'
         for label, target in [('Home', './'), ('Publications', 'publications/'), ('Software', 'software/'), ('Journey', 'journey/'), ('About', 'about/')])
     script = {
-        'Home': '<link rel="stylesheet" href="assets/knowledge-cloud.css?v=20261112-r5"><script src="assets/knowledge-cloud.js?v=20261112-r5" defer></script>',
-        'Publications': '<script src="../assets/publications.js?v=20261112-r5" defer></script>',
+        'Home': '<link rel="stylesheet" href="assets/home.css?v=20261206"><link rel="stylesheet" href="assets/knowledge-cloud.css?v=20261206"><script src="assets/knowledge-cloud.js?v=20261112-r5" defer></script>',
+        'Publications': '<link rel="stylesheet" href="../assets/catalogue.css?v=20261206"><script src="../assets/publications.js?v=20261112-r5" defer></script>',
         'Journey': '<link rel="stylesheet" href="../assets/journey.css?v=20261112-r5"><script src="../assets/journey.js?v=20261112-r5" defer></script>',
     }[active]
-    body_class = ' class="journey-page"' if active == 'Journey' else ''
+    body_class = f' class="{active.lower()}-page"'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -47,13 +47,14 @@ def page(title, description, body, active):
   <meta property="og:url" content="https://torkitor.github.io/{path}">
   <meta property="og:image" content="https://torkitor.github.io/assets/portrait.jpg?v=20261112-r5">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=20261112-r5">
+  <link rel="preload" href="{prefix}assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=20261206">
 {script}
 </head>
 <body{body_class}>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
-    <header class="site-header"><a class="wordmark" href="{prefix}./" aria-label="Clemente García-Hidalgo, home">CGH /</a><nav aria-label="Main navigation">{navigation}</nav></header>
+    <header class="site-header"><a class="wordmark" href="{prefix}./" aria-label="Clemente García-Hidalgo, home">CGH<span aria-hidden="true">.</span></a><nav aria-label="Main navigation">{navigation}</nav></header>
     <main id="main">{body}</main>
     <footer class="site-footer"><span>© {YEAR} Clemente García-Hidalgo</span><a href="https://github.com/torkitor">GitHub ↗</a></footer>
   </div>
@@ -130,24 +131,28 @@ def home():
     for doi, label in selected:
         work = next(w for w in WORKS if w['doi'] == doi)
         entries.append(f'<article class="entry"><p class="eyebrow">{e(label)} · {work["year"]}</p><h3><a href="https://doi.org/{e(doi)}">{e(work["title"].rstrip("."))}</a></h3><p class="meta">{e(work["journal"])} · {"Sole author" if work["sole_author"] else "First author"}</p></article>')
-    metrics = ''.join(f'<div class="metric" data-metric="{key}"><strong>{value}</strong><span>{label}</span><small>{note}</small></div>' for key, value, label, note in [
-        ('publications', len(WORKS), 'Journal publications', ''),
-        ('first', FIRST, 'First-author works', 'Including sole authorship'),
-        ('sole', SOLE, 'Sole-author works', '')])
+    metrics = ''.join(f'<div class="metric" data-metric="{key}"><strong>{value}</strong><span>{label}</span></div>' for key, value, label in [
+        ('publications', len(WORKS), 'Journal publications'),
+        ('first', FIRST, 'First-author works'),
+        ('sole', SOLE, 'Sole-author works')])
+    latest = WORKS[0]
     return f'''
       <div class="hero">
-        <div class="hero-copy">
+        <div class="hero-identity">
           <p class="eyebrow">MD, MSc · PhD candidate</p>
-          <h1>Clemente<br>García-Hidalgo</h1>
+          <h1>Clemente <em>García-Hidalgo</em></h1>
           <p class="subtitle">Radiology, Medical Imaging and AI</p>
-          <p class="affiliation">Radiology resident at Hospital Morales Meseguer, Murcia.<br>PhD candidate at the Translational Imaging Biomarkers Group of Bellvitge–IDIBELL, Barcelona. Albert Pons-Escoda’s lab.</p>
-          <div class="hero-actions"><a class="button" href="publications/">Publications <span aria-hidden="true">↗</span></a><a href="journey/">My journey <span aria-hidden="true">↗</span></a></div>
-          <div class="links-row" aria-label="Professional profiles and contact"><a href="https://orcid.org/0009-0001-6672-2714">ORCID</a><a href="https://github.com/torkitor">GitHub</a><a href="https://www.linkedin.com/in/clementegarciahidalgo/">LinkedIn</a><a href="mailto:clemente292@gmail.com">Email</a></div>
         </div>
-        <figure><img class="portrait" src="assets/portrait.jpg?v=20261112-r5" width="1280" height="853" fetchpriority="high" alt="Clemente García-Hidalgo"></figure>
+        <figure class="hero-photo"><img class="portrait" src="assets/portrait.jpg?v=20261112-r5" width="1280" height="853" fetchpriority="high" alt="Clemente García-Hidalgo in his white coat"></figure>
+        <div class="hero-notes">
+          <p class="affiliation">Radiology resident at Hospital Morales Meseguer, Murcia. PhD candidate at the Translational Imaging Biomarkers Group of Bellvitge–IDIBELL, Barcelona. Albert Pons-Escoda’s lab.</p>
+          <div class="hero-actions"><a class="button" href="publications/">Publications <span aria-hidden="true">→</span></a><a href="journey/">My journey <span aria-hidden="true">→</span></a><a href="#awards-news">Awards <span aria-hidden="true">↓</span></a></div>
+        </div>
       </div>
 
-      <div class="metrics" aria-label="Publication record">{metrics}</div>
+      <div class="record-strip"><div class="metrics" aria-label="Publication record">{metrics}</div>
+        <article class="latest-work"><p class="eyebrow">Latest publication · {e(latest['journal'])}</p><h2><a href="https://doi.org/{e(latest['doi'])}">{e(latest['title'].rstrip('.'))} <span aria-hidden="true">↗</span></a></h2></article>
+      </div>
       {highlights()}
       <section class="journey-preview" aria-labelledby="journey-preview-heading">
         <figure><img src="assets/journey/tribio-phd-2026.jpg" width="1280" height="719" loading="lazy" alt="Clemente with colleagues from the Bellvitge research team"><figcaption>With the Bellvitge research team.</figcaption></figure>
@@ -162,21 +167,28 @@ def home():
         <div class="knowledge-fallback"><p>My work connects quantitative MRI and neuro-oncology with radiomics, medical AI, biostatistics and research software.</p><div class="links-row"><a href="publications/?topic=Neuroimaging">MRI &amp; neuro-oncology</a><a href="publications/?topic=Radiomics%20%26%20methods">Radiomics &amp; biostatistics</a><a href="publications/?topic=Medical%20AI">Medical AI</a><a href="software/">Research software</a></div></div>
       </section>
       <section aria-labelledby="selected-heading"><div class="section-heading"><h2 id="selected-heading">Selected publications</h2><a href="publications/">All {len(WORKS)} publications →</a></div>{''.join(entries)}</section>
-      <section class="contact" aria-labelledby="contact-heading"><h2 id="contact-heading">Contact</h2><p><a href="mailto:clemente292@gmail.com">clemente292@gmail.com</a></p><p>For research collaborations and scientific correspondence.</p></section>
+      <section class="contact" aria-labelledby="contact-heading"><h2 id="contact-heading">Contact</h2><p><a href="mailto:clemente292@gmail.com">clemente292@gmail.com</a></p><p>For research collaborations and scientific correspondence.</p><div class="links-row" aria-label="Professional profiles"><a href="https://orcid.org/0009-0001-6672-2714">ORCID ↗</a><a href="https://github.com/torkitor">GitHub ↗</a><a href="https://www.linkedin.com/in/clementegarciahidalgo/">LinkedIn ↗</a></div></section>
     '''
 
 
 def highlights():
     data = json.loads((ROOT / 'data/highlights.json').read_text(encoding='utf-8'))
     features = []
-    for item in data['features']:
-        photo = ''
-        if item.get('image'):
-            photo = f'<figure><img src="{e(item["image"])}" width="{item["width"]}" height="{item["height"]}" loading="lazy" alt="{e(item["alt"])}"><figcaption>{e(item["credit"])}</figcaption></figure>'
-        secondary = f'<a class="text-link" href="{e(item["secondary_url"])}">{e(item["secondary_label"])} ↗</a>' if item.get('secondary_url') else ''
-        features.append(f'<article class="press-feature">{photo}<p class="eyebrow">{e(item["label"])}</p><h3><a href="{e(item["url"])}">{e(item["title"])}</a></h3><p>{e(item["text"])}</p><p class="meta">{e(item["source"])} · {e(item["date"])}</p><div class="press-links"><a class="text-link" href="{e(item["url"])}">Read the coverage ↗</a>{secondary}</div></article>')
+    for index, item in enumerate(data['features']):
+        photo = f'<img src="{e(item["image"])}" width="{item["width"]}" height="{item["height"]}" loading="lazy" alt="{e(item["alt"])}">' if item.get('image') else ''
+        credit = f'<a href="{e(item["image_source"])}">{e(item["credit"])}</a>' if item.get('credit') else ''
+        title = f'<p class="eyebrow">{e(item["label"])}</p><h3><a href="{e(item["url"])}">{e(item["title"])}</a></h3>'
+        if index == 0:
+            figure = f'<figure>{photo}<figcaption>{credit}</figcaption></figure>' if photo else ''
+            secondary = f'<a href="{e(item["secondary_url"])}">{e(item["secondary_label"])} ↗</a>' if item.get('secondary_url') else ''
+            sources = f'<div class="press-links"><a href="{e(item["url"])}">{e(item["source"])} ↗</a>{secondary}</div>'
+            features.append(f'<article class="lead-story">{figure}{title}<p>{e(item["text"])}</p>{sources}</article>')
+        else:
+            credit_line = f'<p class="photo-credit">{credit}</p>' if credit else ''
+            features.append(f'<article class="brief-story">{photo}<div>{title}<p>{e(item["text"])}</p>{credit_line}</div></article>')
     awards = ''.join(f'<li><h3><a href="{e(item["url"])}">{e(item["title"])}</a></h3><p>{e(item["detail"])}</p></li>' for item in data['recognition'])
-    return f'''<section id="awards-news" aria-labelledby="awards-news-heading"><div class="section-heading"><h2 id="awards-news-heading">Awards &amp; in the news</h2><a href="about/#recognition">Full recognition history ↗</a></div><div class="press-grid">{''.join(features)}</div><ul class="award-list">{awards}</ul></section>'''
+    stories = f'<div class="press-grid">{features[0]}<div class="press-briefs">{"".join(features[1:])}</div></div>' if features else ''
+    return f'''<section id="awards-news" aria-labelledby="awards-news-heading"><div class="section-heading"><h2 id="awards-news-heading">Awards &amp; in the news</h2><a href="about/#recognition">Full recognition history →</a></div>{stories}<ul class="award-list">{awards}</ul></section>'''
 
 
 def journey():

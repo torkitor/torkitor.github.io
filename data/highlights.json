@@ -1,7 +1,7 @@
 {
   "features": [
     {
-      "label": "Recognition · London",
+      "label": "ESNR · London",
       "title": "ESNR Scientific Award 2026",
       "text": "The youngest recipient and the second from Spain, following my mentor, Dr Albert Pons-Escoda. A shared achievement with the Bellvitge team, and one I am deeply grateful for.",
       "source": "La Vanguardia / El Llobregat",
@@ -9,39 +9,49 @@
       "date": "1 November 2026",
       "secondary_url": "https://idi.gencat.cat/ca/actualitat/2026/esnr-premia-recerca-tumors-cerebrals",
       "secondary_label": "IDI institutional announcement",
-      "image": "assets/journey/esnr-2026-04.jpg",
+      "image": "assets/journey/esnr-2026-04-front.webp",
       "width": 800,
       "height": 450,
       "alt": "Clemente holding his ESNR award certificate outside the Queen Elizabeth II Centre",
-      "credit": "After the ESNR award ceremony, London, 2026. From my LinkedIn.",
+      "credit": "After the ESNR award ceremony in London.",
       "image_source": "https://www.linkedin.com/feed/update/urn:li:activity:7511689524733775872/"
     },
     {
-      "label": "Interview · Colegio de Médicos de Murcia",
+      "label": "RSNA · Chicago · December 2026",
+      "title": "OncoRounds wins the judges’ first prize",
+      "text": "Team EuSoMIIans at the RSNA Vibe Coding Hackathon.",
+      "url": "journey/#rsna-2026",
+      "image": "assets/journey/rsna-presentation-2026-front.webp",
+      "width": 390,
+      "height": 520,
+      "alt": "The EuSoMIIans presenting OncoRounds at RSNA"
+    },
+    {
+      "label": "GEINO · Madrid · November 2026",
+      "title": "An oral communication award for the Bellvitge team",
+      "text": "Our neuroradiology work and my invited talk with Young GEINO.",
+      "url": "journey/#young-geino",
+      "image": "assets/journey/geino-award-2026-front.webp",
+      "width": 520,
+      "height": 293,
+      "alt": "Clemente accepting the oral communication award at the GEINO symposium"
+    },
+    {
+      "label": "Interview · May 2026",
       "title": "Clinical training, research and a prize-winning case",
       "text": "An interview about my radiology training and doctoral research, following the second prize in the college's clinical case competition.",
       "source": "Colegio de Médicos de la Región de Murcia",
       "url": "https://commurcia.es/noticia?id=2235",
       "date": "18 May 2026",
-      "image": "assets/news/commurcia-interview.jpg",
-      "width": 4134,
-      "height": 3031,
+      "image": "assets/news/commurcia-interview-front.webp",
+      "width": 520,
+      "height": 381,
       "alt": "Clemente García-Hidalgo in the interview published by the Colegio de Médicos de Murcia",
-      "credit": "Photograph: Colegio de Médicos de la Región de Murcia",
+      "credit": "Photo by the Colegio de Médicos de Murcia",
       "image_source": "https://commurcia.es/Z_data/publicaciones/_dsc6266-1_2235.jpg"
     }
   ],
   "recognition": [
-    {
-      "title": "RSNA Vibe Coding Hackathon · First prize, Judges’ Choice",
-      "detail": "Team EuSoMIIans built OncoRounds for multidisciplinary tumour boards · Chicago, 2026",
-      "url": "journey/#rsna-2026"
-    },
-    {
-      "title": "Oral communication award · XVIII GEINO Symposium",
-      "detail": "Neuroradiology research with the Bellvitge team · Madrid, 2026",
-      "url": "journey/#young-geino"
-    },
     {
       "title": "Treelogic challenge winner",
       "detail": "IABiomed · visual de-identification of medical images · 2026",

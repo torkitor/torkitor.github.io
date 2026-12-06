@@ -1,7 +1,7 @@
-.knowledge-stage { margin-top: 30px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.knowledge-stage { margin-top: 22px; border: 1px solid var(--rule); }
 #knowledge-canvas { display: block; width: 100%; height: clamp(370px, 46vw, 570px); background: transparent; cursor: grab; touch-action: pan-y pinch-zoom; }
 #knowledge-canvas.is-dragging { cursor: grabbing !important; }
-.knowledge-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 5px 0 8px; }
+.knowledge-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 4px 14px; border-top: 1px solid var(--rule); }
 .knowledge-toolbar p { max-width: 520px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 #knowledge-pause { flex-shrink: 0; min-height: 44px; padding: 8px 0 8px 16px; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
 .knowledge-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 24px; }
@@ -21,6 +21,23 @@
   #knowledge-pause:hover { color: var(--accent); }
 }
 
+@media screen {
+  #knowledge-canvas {
+    background-color: #f0f1eb;
+    background-image: linear-gradient(90deg, #dce0db 1px, transparent 1px), linear-gradient(#dce0db 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+@media screen and (min-width: 900px) {
+  .knowledge-ready { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); column-gap: clamp(24px, 3.4vw, 52px); align-items: start; }
+  .knowledge-ready .section-heading { grid-column: 1 / -1; }
+  .knowledge-stage { grid-column: 1; grid-row: 2 / 4; margin: 0; }
+  #knowledge-canvas { height: clamp(340px, 30vw, 440px); }
+  .knowledge-fields { grid-column: 2; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 19px; margin: 0; }
+  .knowledge-selection { grid-column: 2; grid-row: 3; display: block; min-height: 0; padding-block: 18px; }
+  #knowledge-detail h3 { font: 400 39px/1.05 var(--display); }
+  #knowledge-link { margin-top: 12px; }
+}
 @media (max-width: 760px) {
   #knowledge-canvas { height: 400px; }
   .knowledge-fields { column-gap: 22px; }
@@ -32,7 +49,7 @@
 }
 
 @media (max-width: 480px) {
-  #knowledge-canvas { height: 360px; }
+  #knowledge-canvas { height: 290px; }
   .knowledge-toolbar { gap: 12px; }
   .knowledge-toolbar p { max-width: 190px; font-size: 11px; }
   #knowledge-pause { padding-left: 4px; font-size: 11px; }

@@ -196,6 +196,8 @@ def validate_data(catalog):
 
 def check_catalog(catalog, page, home, bib):
     works = validate_data(catalog)
+    latest = max(works, key=lambda work: (work["sort_date"], work["doi"]))
+    assert f'https://doi.org/{latest["doi"]}' in home.links, "Latest publication must link directly to its DOI from the homepage"
     expected = {work["doi"].lower(): work for work in works}
     rendered = [p["attrs"]["data-doi"].lower() for p in page.publications]
     assert len(rendered) == len(set(rendered)), "Duplicate publication rendered"
@@ -391,6 +393,12 @@ def main():
                 assert target in pages and unquote(url.fragment) in pages[target].ids, f"Broken anchor: {href}"
             links_checked += 1
     catalog = json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
+    home = pages[ROOT / "index.html"]
+    highlights = json.loads((ROOT / "data/highlights.json").read_text(encoding="utf-8"))
+    for story in highlights["features"] + highlights["recognition"]:
+        assert story["url"] in home.links and story["title"] in home.text, f'Missing homepage story: {story["title"]}'
+        if story.get("image"):
+            assert story["image"] in home.links, f'Missing homepage photograph: {story["image"]}'
     works, years = check_catalog(catalog, pages[ROOT / "publications/index.html"], pages[ROOT / "index.html"], (ROOT / "publications/publications.bib").read_text(encoding="utf-8"))
     reviews = json.loads((ROOT / "data/peer-review.json").read_text(encoding="utf-8"))
     check_peer_review(reviews, pages[ROOT / "index.html"], pages[ROOT / "about/index.html"])
